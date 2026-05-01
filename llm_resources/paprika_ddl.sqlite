@@ -1,0 +1,324 @@
+create table bookmarks
+(
+    id         INTEGER
+        primary key,
+    uid        TEXT,
+    status     TEXT,
+    title      TEXT,
+    url        TEXT,
+    order_flag INTEGER,
+    is_synced  BOOLEAN,
+    sync_hash  TEXT
+);
+
+create table browser_searches
+(
+    id      INTEGER
+        primary key,
+    title   TEXT,
+    url     TEXT,
+    created DATETIME
+);
+
+create table grocery_aisles
+(
+    id         INTEGER
+        primary key,
+    uid        TEXT,
+    status     TEXT,
+    name       TEXT,
+    order_flag INTEGER,
+    is_synced  BOOLEAN,
+    sync_hash  TEXT
+);
+
+create table grocery_ingredients
+(
+    id        INTEGER
+        primary key,
+    uid       TEXT,
+    status    TEXT,
+    name      TEXT,
+    aisle_uid TEXT,
+    is_synced BOOLEAN,
+    sync_hash TEXT
+);
+
+create table grocery_items
+(
+    id          INTEGER
+        primary key,
+    uid         TEXT,
+    status      TEXT,
+    name        TEXT,
+    quantity    TEXT,
+    ingredient  TEXT,
+    instruction TEXT,
+    recipe_name TEXT,
+    aisle_name  TEXT,
+    aisle_uid   TEXT,
+    list_uid    TEXT,
+    order_flag  INTEGER,
+    purchased   BOOLEAN,
+    separate    BOOLEAN,
+    is_synced   BOOLEAN,
+    sync_hash   TEXT
+);
+
+create table grocery_lists
+(
+    id             INTEGER
+        primary key,
+    uid            TEXT,
+    status         TEXT,
+    name           TEXT,
+    reminders_list TEXT,
+    order_flag     INTEGER,
+    is_default     BOOLEAN,
+    is_synced      BOOLEAN,
+    sync_hash      TEXT
+);
+
+create table meal_types
+(
+    id             INTEGER
+        primary key,
+    uid            TEXT,
+    status         TEXT,
+    name           TEXT,
+    order_flag     INTEGER,
+    original_type  INTEGER,
+    export_time    INTEGER,
+    color          TEXT,
+    last_used      DATETIME,
+    export_all_day BOOLEAN,
+    is_synced      BOOLEAN,
+    sync_hash      TEXT
+);
+
+create table meals
+(
+    id            INTEGER
+        primary key,
+    uid           TEXT,
+    status        TEXT,
+    name          TEXT,
+    order_flag    INTEGER,
+    original_type INTEGER,
+    recipe_uid    TEXT,
+    type_uid      TEXT,
+    date          DATETIME,
+    is_synced     BOOLEAN,
+    sync_hash     TEXT
+);
+
+create table menu_items
+(
+    id         INTEGER
+        primary key,
+    uid        TEXT,
+    status     TEXT,
+    name       TEXT,
+    order_flag INTEGER,
+    day        INTEGER,
+    menu_uid   TEXT,
+    type_uid   TEXT,
+    recipe_uid TEXT,
+    is_synced  BOOLEAN,
+    sync_hash  TEXT
+);
+
+create table menus
+(
+    id         INTEGER
+        primary key,
+    uid        TEXT,
+    status     TEXT,
+    name       TEXT,
+    notes      TEXT,
+    order_flag INTEGER,
+    days       INTEGER,
+    is_synced  BOOLEAN,
+    sync_hash  TEXT
+);
+
+create table pantry_items
+(
+    id              INTEGER
+        primary key,
+    uid             TEXT,
+    status          TEXT,
+    quantity        TEXT,
+    ingredient      TEXT,
+    aisle_name      TEXT,
+    aisle_uid       TEXT,
+    purchase_date   DATETIME,
+    expiration_date DATETIME,
+    has_expiration  BOOLEAN,
+    in_stock        BOOLEAN,
+    is_synced       BOOLEAN,
+    sync_hash       TEXT
+);
+
+create table purchases
+(
+    product_id     TEXT
+        primary key,
+    data           TEXT,
+    signature      TEXT,
+    is_refunded    BOOLEAN,
+    last_validated DATETIME
+);
+
+create table recipe_categories
+(
+    id         INTEGER
+        primary key,
+    uid        TEXT,
+    status     TEXT,
+    name       TEXT,
+    order_flag INTEGER,
+    parent_uid TEXT,
+    is_synced  BOOLEAN,
+    sync_hash  TEXT
+);
+
+create table recipe_photos
+(
+    id                     INTEGER
+        primary key,
+    uid                    TEXT,
+    status                 TEXT,
+    name                   TEXT,
+    order_flag             INTEGER,
+    filename               TEXT,
+    photo_hash             TEXT,
+    recipe_uid             TEXT,
+    download_error_message TEXT,
+    is_downloaded          BOOLEAN,
+    is_download_errored    BOOLEAN,
+    is_uploaded            BOOLEAN,
+    is_pending_deletion    BOOLEAN,
+    is_synced              BOOLEAN,
+    sync_hash              TEXT
+);
+
+create table recipe_timers
+(
+    id              INTEGER
+        primary key,
+    name            TEXT,
+    total_time      DOUBLE,
+    current_time    DOUBLE,
+    completion_date DATETIME,
+    recipe_uid      TEXT
+);
+
+create table recipes
+(
+    id                   INTEGER
+        primary key,
+    uid                  TEXT,
+    status               TEXT,
+    name                 TEXT,
+    ingredients          TEXT,
+    directions           TEXT,
+    description          TEXT,
+    notes                TEXT,
+    nutritional_info     TEXT,
+    servings             TEXT,
+    difficulty           TEXT,
+    prep_time            TEXT,
+    cook_time            TEXT,
+    total_time           TEXT,
+    rating               INTEGER,
+    in_trash             BOOLEAN,
+    is_pinned            BOOLEAN,
+    is_synced            BOOLEAN,
+    on_favorites         BOOLEAN,
+    source               TEXT,
+    source_url           TEXT,
+    image_url            TEXT,
+    photo                TEXT,
+    photo_hash           TEXT,
+    photo_large          TEXT,
+    photo_is_downloaded  BOOLEAN,
+    photo_is_uploaded    BOOLEAN,
+    scale                TEXT,
+    selected_ingredients TEXT,
+    selected_direction   TEXT,
+    sync_hash            TEXT,
+    created              DATETIME
+);
+
+create table recipes_search_config
+(
+    k not null
+        primary key,
+    v
+)
+    without rowid;
+
+create table recipes_search_data
+(
+    id    INTEGER
+        primary key,
+    block BLOB
+);
+
+create table recipes_search_docsize
+(
+    id INTEGER
+        primary key,
+    sz BLOB
+);
+
+create table recipes_search_idx
+(
+    segid not null,
+    term  not null,
+    pgno,
+    primary key (segid, term)
+)
+    without rowid;
+
+create table recipes_to_categories
+(
+    recipe_uid   TEXT,
+    category_uid TEXT,
+    primary key (recipe_uid, category_uid)
+);
+
+create table settings
+(
+    name  TEXT
+        primary key,
+    value TEXT
+);
+
+create table sync_status
+(
+    name     TEXT
+        primary key,
+    revision INTEGER
+);
+
+create table version
+(
+    current INTEGER
+);
+
+create virtual table recipes_search using fts5
+(
+    name,
+    ingredients,
+    directions,
+    notes,
+    description,
+    source,
+    source_url,
+    content='recipes',
+    content_rowid='id',
+    tokenize='unicode61'
+);
+

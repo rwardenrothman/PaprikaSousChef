@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+dist/
+llm_resources/backups/
+llm_resources/chroma_db/
+.idea/workspace.xml
+.idea/misc.xml
+.idea/sqldialects.xml
+uv.lock

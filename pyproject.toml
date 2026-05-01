@@ -1,0 +1,30 @@
+[project]
+name = "paprikasouschef"
+version = "0.1.0"
+description = "MCP Server for Paprika Recipe Manager"
+authors = [
+    {name = "rwarden",email = "rwarden@alum.mit.edu"}
+]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "mcp>=1.0.0",
+    "chromadb>=0.4.0",
+    "sentence-transformers>=2.2.0"
+]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+packages = [
+    { include = "paprika_sous_chef" }
+]
+
+[tool.poetry.scripts]
+paprika-mcp = "paprika_sous_chef.server:main_entry"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^9.0.2"
+
